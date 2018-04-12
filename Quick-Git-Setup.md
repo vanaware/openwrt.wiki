@@ -19,4 +19,16 @@ upstream	https://github.com/lede-project/source.git (push)
 
 git push -u origin master  
 
+
+***
+
+
+git fetch upstream
+git checkout master
+git merge upstream/master
+
+git checkout lede-17.01
+git merge upstream/lede-17.01
+
+
   
