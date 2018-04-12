@@ -34,4 +34,8 @@ git push -u origin lede-17.01
 git checkout lede-17.01  
 git checkout -b lede-17.01-tl-mr3420-v1-usbmount lede-17.01  
 git push -u origin lede-17.01-tl-mr3420-v1-usbmount   
-  
+
+
+***
+git config --global user.name "my name"   
+git config --global user.email "my@email.address"   
