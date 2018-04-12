@@ -45,3 +45,4 @@ git config --global user.email "my@email.address"
 ***
 git add -i    
 git commit --signoff    
+git push --all    
