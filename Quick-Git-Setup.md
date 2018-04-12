@@ -21,14 +21,17 @@ git push -u origin master
 
 
 ***
+git fetch upstream    
+git checkout master    
+git merge upstream/master  
+git push -u origin    
 
+git checkout lede-17.01    
+git merge upstream/lede-17.01   
+git push -u lede-17.01    
 
-git fetch upstream
-git checkout master
-git merge upstream/master
-
-git checkout lede-17.01
-git merge upstream/lede-17.01
-
-
+***
+git checkout lede-17.01  
+git checkout -b lede-17.01-tl-mr3420-v1-usbmount lede-17.01  
+git push -u lede-17.01-tl-mr3420-v1-usbmount   
   
