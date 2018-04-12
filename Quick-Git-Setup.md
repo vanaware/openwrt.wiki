@@ -9,11 +9,11 @@ origin	https://github.com/lede-project/source.git (fetch)
 origin	https://github.com/lede-project/source.git (push)    
 
 git remote rename origin upstream    
-git remote add origin https://github.com/arvati/openwrt.git    
+git remote add origin https://github.com/vanaware/openwrt.git    
     
 git remote -v     
-origin	https://github.com/arvati/openwrt.git (fetch)    
-origin	https://github.com/arvati/openwrt.git (push)    
+origin	https://github.com/vanaware/openwrt.git (fetch)    
+origin	https://github.com/vanaware/openwrt.git (push)    
 upstream	https://github.com/lede-project/source.git (fetch)    
 upstream	https://github.com/lede-project/source.git (push)    
 
