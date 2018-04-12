@@ -1,7 +1,7 @@
 Fork lede or openwrt source into local and back to github
 --------------------------------------------------------
  
-git clone https://github.com/openwrt/openwrt.git openwrt
+git clone https://github.com/openwrt/openwrt.git openwrt    
 cd openwrt    
 
 git remote -v    
