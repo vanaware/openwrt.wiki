@@ -39,3 +39,9 @@ git push -u origin lede-17.01-tl-mr3420-v1-usbmount
 ***
 git config --global user.name "my name"   
 git config --global user.email "my@email.address"   
+
+
+
+***
+git add -i    
+git commit --signoff    
