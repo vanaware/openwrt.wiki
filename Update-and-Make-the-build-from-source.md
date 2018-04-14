@@ -14,7 +14,7 @@ make oldconfig
 make menuconfig    
    
 make download    
-make V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
+FORCE_UNSAFE_CONFIGURE=1 make V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
 
 cp .config bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config    
 cp .config.init bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config.init    
