@@ -64,7 +64,7 @@ APT::Default-Release "stable";
 
 ```bash
 apt-get update 
-apt-get install build-essential libncurses5-dev gawk git subversion libssl-dev gettext unzip zlib1g-dev file python wget g++ rsync man-db git-email
+apt-get install build-essential libncurses5-dev gawk git subversion libssl-dev gettext unzip zlib1g-dev file python wget g++ rsync man-db git-email gcc-multilib flex git-core
 
 #apt-get install gcc-multilib flex git-core 
 ```
