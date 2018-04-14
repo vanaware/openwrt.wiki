@@ -7,7 +7,7 @@ git pull
 ***
 ./scripts/feeds update -a    
 ./scripts/feeds install -a    
-wget https://downloads.lede-project.org/snapshots/targets/ar71xx/tiny/config.seed
+wget https://downloads.lede-project.org/snapshots/targets/ar71xx/tiny/config.seed    
 cp config.seed .config    
 make defconfig    
 make menuconfig    
