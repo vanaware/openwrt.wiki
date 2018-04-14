@@ -1,1 +1,2 @@
-Welcome to the openwrt wiki!
+# Welcome to the openwrt wiki!
+
