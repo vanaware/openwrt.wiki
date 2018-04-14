@@ -16,8 +16,8 @@ make oldconfig
 make download    
 make -j 3 V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
 
-cp .config bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config
-cp .config.init bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config.init
-scripts/diffconfig.sh > bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.diffconfig
-mv bin/targets/ar71xx/generic/*.manifest tl-mr3420-v1-usbmount.manifest
+cp .config bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config    
+cp .config.init bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config.init    
+scripts/diffconfig.sh > bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.diffconfig    
+mv bin/targets/ar71xx/generic/*.manifest tl-mr3420-v1-usbmount.manifest    
 
