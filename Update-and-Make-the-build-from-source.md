@@ -25,13 +25,14 @@ make menuconfig
 ```
 ### Compile it   
 ```bash
-#make dirclean # deletes contents of the directories /bin and /build_dir and additionally /staging_dir and /toolchain and /logs. 
+# make dirclean # deletes contents of the directories /bin and /build_dir and additionally /staging_dir and /toolchain and /logs. 
 make download  
 rm logs/build.log     
-FORCE_UNSAFE_CONFIGURE=1 ionice -c 3 nice -n 19 make -j 4 V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
+FORCE_UNSAFE_CONFIGURE=1 ionice -c 3 nice -n 19 make -j 5 V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
 ```
 ### Save config and results for later use
 ```bash
+cp .config tl-mr3420-v1-usbmount.config 
 cp .config bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config    
 cp .config.init bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config.init    
 scripts/diffconfig.sh > bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.diffconfig    
