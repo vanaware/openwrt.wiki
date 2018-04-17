@@ -123,7 +123,7 @@ uci set fstab.rootfs=mount
 uci set fstab.rootfs.target='/'
 uci set fstab.rootfs.fstype='f2fs'
 uci set fstab.rootfs.device="/dev/sda2"
-uci set fstab.rootfs.options='rw,relatime,data=ordered'
+uci set fstab.rootfs.options='rw,relatime'
 uci set fstab.rootfs.enabled='1'
 uci get fstab.overlay && uci set fstab.overlay.enabled='0'
 uci commit fstab
@@ -137,4 +137,5 @@ cat >/mnt/extroot/etc/rc.local <<EOF
 exit 0
 EOF
 umount /mnt/extroot
+reboot
 ```

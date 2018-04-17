@@ -30,3 +30,6 @@ include line after that to look like
 # Force $(TOPDIR)/.vermagic	
 	cp $(TOPDIR)/.vermagic $(LINUX_DIR)/.vermagic
 ```
+
+Use at your own risk !    
+Do not use changing between versions release, snapshot and trunk repositories    

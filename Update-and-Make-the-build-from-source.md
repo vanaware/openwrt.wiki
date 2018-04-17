@@ -30,12 +30,13 @@ make menuconfig
 make download  
 rm logs/build.log     
 FORCE_UNSAFE_CONFIGURE=1 ionice -c 3 nice -n 19 make -j 5 V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
+ls ~/openwrt/bin/targets/ar71xx/generic/ -la
 ```
 ### Save config and results for later use
 ```bash
-cp .config tl-mr3420-v1-usbmount.config 
-cp .config bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config    
-cp .config.init bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.config.init    
-scripts/diffconfig.sh > bin/targets/ar71xx/generic/tl-mr3420-v1-usbmount.diffconfig    
+cp .config tl-mr3420-v1-usbmount.config  
+scripts/diffconfig.sh > tl-mr3420-v1-usbmount.diffconfig    
 mv bin/targets/ar71xx/generic/*.manifest tl-mr3420-v1-usbmount.manifest    
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin tl-mr3420-v1-usbmount-sysupgrade.bin
+
 ```
