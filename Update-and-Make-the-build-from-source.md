@@ -17,7 +17,8 @@ git pull
 ```
 ### Change config file
 ```bash
-wget https://downloads.lede-project.org/snapshots/targets/ar71xx/tiny/config.seed    
+wget https://downloads.lede-project.org/snapshots/targets/ar71xx/tiny/config.seed -O config.tiny.seed   
+wget https://downloads.lede-project.org/releases/17.01.4/targets/ar71xx/generic/config.seed 
 cp config.seed .config    
 make defconfig    
 make oldconfig    

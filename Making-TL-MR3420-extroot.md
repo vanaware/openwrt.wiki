@@ -49,28 +49,52 @@ sudo tee /mnt/usb/upper/etc/rc.local <<EOF
 exit 0
 EOF
 
-sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/ar71xx/generic/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
-sudo chmod 777 ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+#sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/ar71xx/generic/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+#sudo chmod 777 ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+
+sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
 ```
 
 ### Transfer files to upgrade openwrt
 ```Bash
-cat ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin | pv -b | nc -l -p 3333
+cat ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin | pv -b | nc -l -p 3333
 ssh root@192.168.1.2
-nc 192.168.1.35 3333 > /tmp/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+nc 192.168.1.35 3333 > /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
 
 # or with scp
-scp ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin root@192.168.1.2:/tmp
-sysupgrade -v /tmp/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin root@192.168.1.2:/tmp
+ssh root@192.168.1.2
+ls /tmp
+sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin   
 ```
-
-### Enter into openwrt and force extroot
-
+### Enter into openwrt
 ```Bash
 telnet 192.168.1.1
 passwd root
 reboot
 ssh root@192.168.1.1
+```
+
+### Turn USB Power on
+```Bash
+cat /sys/kernel/debug/gpio
+GPIOs 0-19, platform/ath79-gpio, ath79:
+ gpio-0   (                    |tp-link:green:qss   ) out hi    
+ gpio-1   (                    |tp-link:green:system) out lo    
+ gpio-6   (                    |USB power           ) out hi    
+ gpio-8   (                    |tp-link:green:3g    ) out hi    
+ gpio-11  (                    |reset               ) in  hi    
+ gpio-12  (                    |qss                 ) in  hi    
+
+GPIOs 502-511, pci/0000:00:00.0, ath9k-phy0:
+ gpio-502 (                    |ath9k-phy0          ) out lo 
+ 
+echo 1 > /sys/class/gpio/gpio6/value 
+```
+
+### Enter into openwrt and force extroot
+```Bash
 mkdir -p /mnt/extroot/
 mount -t f2fs /dev/sda2 /mnt/extroot
 uci set fstab.@global[0].delay_root='15'

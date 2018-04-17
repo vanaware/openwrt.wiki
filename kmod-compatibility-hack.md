@@ -1,0 +1,32 @@
+# kmod compatibility hack
+
+Download file from repositories:    
+[https://downloads.openwrt.org/releases/17.01.4/targets/ar71xx/generic/packages/Packages.gz]    
+Now lets get magic number from there.    
+
+Unzip file and open it.    
+Find for word "Depends: kernel"    
+
+For example: **Depends: kernel (=4.4.92-1-45d282495a15974d60f8edb091d0e2a9)**    
+
+save file .vermagic with number: 45d282495a15974d60f8edb091d0e2a9
+
+```Bash
+cd ~/openwrt   
+echo "45d282495a15974d60f8edb091d0e2a9" > .vermagic   
+cat .vermagic  
+45d282495a15974d60f8edb091d0e2a9  
+```
+
+Now open file ~/openwrt/include/kernel-defaults.mk    
+Find for word ".vermagic"  
+
+For example: **grep '=[ym]' $(LINUX_DIR)/.config.set | LC_ALL=C sort | mkhash md5 > $(LINUX_DIR)/.vermagic**  
+
+include line after that to look like
+
+```C++
+	grep '=[ym]' $(LINUX_DIR)/.config.set | LC_ALL=C sort | mkhash md5 > $(LINUX_DIR)/.vermagic
+# Force $(TOPDIR)/.vermagic	
+	cp $(TOPDIR)/.vermagic $(LINUX_DIR)/.vermagic
+```
