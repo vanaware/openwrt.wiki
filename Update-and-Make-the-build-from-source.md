@@ -19,7 +19,8 @@ git pull
 ```bash
 wget https://downloads.lede-project.org/snapshots/targets/ar71xx/tiny/config.seed -O config.tiny.seed   
 wget https://downloads.lede-project.org/releases/17.01.4/targets/ar71xx/generic/config.seed 
-cp config.seed .config    
+cp config.seed .config   
+#cp lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.diffconfig  .config     
 make defconfig    
 make oldconfig    
 make menuconfig    
@@ -34,9 +35,9 @@ ls ~/openwrt/bin/targets/ar71xx/generic/ -la
 ```
 ### Save config and results for later use
 ```bash
-cp .config tl-mr3420-v1-usbmount.config  
-scripts/diffconfig.sh > tl-mr3420-v1-usbmount.diffconfig    
-mv bin/targets/ar71xx/generic/*.manifest tl-mr3420-v1-usbmount.manifest    
-cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin tl-mr3420-v1-usbmount-sysupgrade.bin
+cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.config  
+scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.diffconfig    
+mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.manifest    
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin
 
 ```

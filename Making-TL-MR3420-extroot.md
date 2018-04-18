@@ -58,15 +58,15 @@ sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysup
 
 ### Transfer files to upgrade openwrt
 ```Bash
-cat ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin | pv -b | nc -l -p 3333
+cat ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin | pv -b | nc -l -p 3333
 ssh root@192.168.1.2
-nc 192.168.1.35 3333 > /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+nc 192.168.1.35 3333 > /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin
 
 # or with scp
-scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin root@192.168.1.2:/tmp
+scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin root@192.168.1.2:/tmp
 ssh root@192.168.1.2
 ls /tmp
-sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin   
+sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin  
 ```
 ### Enter into openwrt
 ```Bash
@@ -123,7 +123,7 @@ uci set fstab.rootfs=mount
 uci set fstab.rootfs.target='/'
 uci set fstab.rootfs.fstype='f2fs'
 uci set fstab.rootfs.device="/dev/sda2"
-uci set fstab.rootfs.options='rw,relatime'
+uci set fstab.rootfs.options='rw,noatime,sync,background_gc=sync,nouser_xattr,fastboot'
 uci set fstab.rootfs.enabled='1'
 uci get fstab.overlay && uci set fstab.overlay.enabled='0'
 uci commit fstab
@@ -137,5 +137,13 @@ cat >/mnt/extroot/etc/rc.local <<EOF
 exit 0
 EOF
 umount /mnt/extroot
+sync
 reboot
+```
+
+### Install some tools after extroot
+```Bash
+opkg update
+opkg install nano
+
 ```
