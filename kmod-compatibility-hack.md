@@ -34,4 +34,4 @@ include line after that to look like
 Use at your own risk !    
 Do not use changing between versions release, snapshot and trunk repositories    
 
-Also check [https://devhub.io/repos/unwireddevices-openwrt]
+Also check https://devhub.io/repos/unwireddevices-openwrt
