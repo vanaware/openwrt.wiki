@@ -33,11 +33,19 @@ rm logs/build.log
 FORCE_UNSAFE_CONFIGURE=1 ionice -c 3 nice -n 19 make -j 5 V=s 2>&1 | tee logs/build.log | grep -i -E "^make.*(error|[12345]...Entering dir)"    
 ls ~/openwrt/bin/targets/ar71xx/generic/ -la
 ```
-### Save config and results for later use
+### Save config and results for later use f2fs filesystem
 ```bash
 cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.config  
 scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.diffconfig    
 mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.manifest    
 cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin
+
+```
+### Save config and results for later use btrfs filesystem
+```bash
+cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.config  
+scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.diffconfig    
+mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.manifest    
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin
 
 ```

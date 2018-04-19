@@ -5,8 +5,98 @@ On an Debian Machine execute the following commands to prepare an usb pendrive w
  ```Bash
  sudo apt install f2fs-tools
  ```
-### Make pendrive at /dev/sdg an f2fs filesystem
 
+### Make pendrive at /dev/sdg an btrfs filesystem
+```Bash
+sudo wipefs /dev/sdg
+sudo mkfs.btrfs -f -d dup -m dup -L extroot /dev/sdg
+sudo mkdir -p /mnt/usb/
+sudo  mount -t btrfs /dev/sdg /mnt/usb/
+sudo btrfs subvolume create /mnt/usb/rootfs
+sudo btrfs subvolume create /mnt/usb/rootfs/home
+sudo btrfs subvolume create /mnt/usb/rootfs/srv
+sudo btrfs subvolume create /mnt/usb/overlay
+sudo umount /mnt/usb
+sudo  mount -t btrfs -o subvol=/overlay /dev/sdg /mnt/usb/
+sudo mkdir -p /mnt/usb/upper/etc/
+sudo tee /mnt/usb/upper/etc/rc.local <<EOF
+/root/autoprovision-stage2.sh
+exit 0
+EOF
+sudo umount /mnt/usb
+sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin
+sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin
+ ``` 
+ 
+### Transfer files to upgrade openwrt for btrfs filesystem
+```Bash
+cat ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin | pv -b | nc -l -p 3333
+ssh root@192.168.1.2
+nc 192.168.1.35 3333 > /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin
+
+# or with scp
+scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin root@192.168.1.2:/tmp
+ssh root@192.168.1.2
+ls /tmp
+sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin  
+```
+## Enter into openwrt and force extroot with btrfs filesystem
+```Bash
+mkdir -p /mnt/extroot/
+mount -t btrfs -o subvol=/rootfs /dev/sda /mnt/extroot
+uci set fstab.@global[0].delay_root='15'
+uci set fstab.@global[0].anon_swap='0'
+uci set fstab.@global[0].anon_mount='0'
+uci set fstab.@global[0].auto_swap='0'
+uci set fstab.@global[0].auto_mount='0'
+uci set fstab.@global[0].check_fs='0'
+# Make jffs2 boot acessible
+mkdir /overlay-boot
+uci get fstab.jffs2 && uci delete fstab.jffs2
+uci set fstab.jffs2=mount
+uci set fstab.jffs2.target='/overlay-boot'
+uci set fstab.jffs2.fstype='jffs2'
+uci set fstab.jffs2.device='/dev/mtdblock3'
+uci set fstab.jffs2.options='rw,sync'
+uci set fstab.jffs2.enabled='1'
+# Make usb rootfs
+uci get fstab.rootfs && uci delete fstab.rootfs
+uci set fstab.rootfs=mount
+uci set fstab.rootfs.target='/'
+uci set fstab.rootfs.fstype='btrfs'
+uci set fstab.rootfs.device="/dev/sda"
+uci set fstab.rootfs.options='subvol=/rootfs'
+uci set fstab.rootfs.enabled='1'
+# Make usb overlay
+uci get fstab.overlay && uci delete fstab.overlay
+uci set fstab.overlay=mount
+uci set fstab.overlay.target='/overlay'
+uci set fstab.overlay.fstype='btrfs'
+uci set fstab.overlay.device="/dev/sda"
+uci set fstab.overlay.options='subvol=/overlay'
+uci set fstab.overlay.enabled='0'
+# Disable Swap
+uci get fstab.diskswap && uci set fstab.diskswap.enabled='0'
+uci commit fstab
+mkdir -p /tmp/introot
+mount --bind / /tmp/introot
+tar -C /tmp/introot -cvf - . | tar -C /mnt/extroot -xf -
+umount /tmp/introot
+mkdir -p /mnt/extroot/etc/
+cat >/mnt/extroot/etc/rc.local <<EOF
+/root/autoprovision-stage2.sh
+exit 0
+EOF
+umount /mnt/extroot
+mount -t btrfs -o subvol=/overlay /dev/sda /mnt/extroot
+tar -C /overlay -cvf - . | tar -C /mnt/extroot -xf -
+umount /mnt/extroot
+sync
+reboot
+```
+
+
+### Make pendrive at /dev/sdg an f2fs filesystem
 ```Bash
 # erase partition table
 sudo dd if=/dev/zero of=/dev/sdg bs=1M count=1
@@ -48,15 +138,12 @@ sudo tee /mnt/usb/upper/etc/rc.local <<EOF
 /root/autoprovision-stage2.sh
 exit 0
 EOF
-
-#sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/ar71xx/generic/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
-#sudo chmod 777 ~/openwrt/lede-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
-
-sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
-sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin
+umount /mnt/usb
+sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin
+sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin
 ```
 
-### Transfer files to upgrade openwrt
+### Transfer files to upgrade openwrt for f2fs filesystem
 ```Bash
 cat ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin | pv -b | nc -l -p 3333
 ssh root@192.168.1.2
@@ -68,32 +155,8 @@ ssh root@192.168.1.2
 ls /tmp
 sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin  
 ```
-### Enter into openwrt
-```Bash
-telnet 192.168.1.1
-passwd root
-reboot
-ssh root@192.168.1.1
-```
 
-### Turn USB Power on
-```Bash
-cat /sys/kernel/debug/gpio
-GPIOs 0-19, platform/ath79-gpio, ath79:
- gpio-0   (                    |tp-link:green:qss   ) out hi    
- gpio-1   (                    |tp-link:green:system) out lo    
- gpio-6   (                    |USB power           ) out hi    
- gpio-8   (                    |tp-link:green:3g    ) out hi    
- gpio-11  (                    |reset               ) in  hi    
- gpio-12  (                    |qss                 ) in  hi    
-
-GPIOs 502-511, pci/0000:00:00.0, ath9k-phy0:
- gpio-502 (                    |ath9k-phy0          ) out lo 
- 
-echo 1 > /sys/class/gpio/gpio6/value 
-```
-
-### Enter into openwrt and force extroot
+### Enter into openwrt and force extroot with f2fs filesystem
 ```Bash
 mkdir -p /mnt/extroot/
 mount -t f2fs /dev/sda2 /mnt/extroot
@@ -141,9 +204,3 @@ sync
 reboot
 ```
 
-### Install some tools after extroot
-```Bash
-opkg update
-opkg install nano
-
-```
