@@ -29,6 +29,11 @@ echo 1 > /sys/class/gpio/gpio6/value
 ### Install some tools after extroot
 ```Bash
 opkg update
-opkg install nano
+opkg install nano luci
+opkg install ppp ppp-mod-pppoe
+opkg install odhcp6c odhcpd 
+opkg install wpad-mini
+opkg install kmod-i2c-core kmod-input-core kmod-input-gpio-keys
+opkg install btrfs-progs
 
 ```
