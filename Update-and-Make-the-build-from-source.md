@@ -20,7 +20,8 @@ git pull
 wget https://downloads.lede-project.org/snapshots/targets/ar71xx/tiny/config.seed -O config.tiny.seed   
 wget https://downloads.lede-project.org/releases/17.01.4/targets/ar71xx/generic/config.seed 
 cp config.seed .config   
-#cp lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.diffconfig  .config     
+#cp lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.diffconfig .config     
+#cp lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.diffconfig .config     
 make defconfig    
 make oldconfig    
 make menuconfig    
@@ -47,5 +48,14 @@ cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.config
 scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.diffconfig    
 mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.manifest    
 cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin
+
+```
+
+### Save config and results for later use rootfs filesystem
+```bash
+cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.config  
+scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.diffconfig    
+mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.manifest    
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-device-tl-mr3420-v1-rootfs.tar.gz lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.tar.gz
 
 ```

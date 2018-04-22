@@ -29,7 +29,8 @@ echo 1 > /sys/class/gpio/gpio6/value
 ### Install some tools after extroot
 ```Bash
 opkg update
-opkg install nano luci
+opkg install nano 
+opkg install luci luci-theme-material
 opkg install ppp ppp-mod-pppoe
 opkg install odhcp6c odhcpd 
 opkg install wpad-mini
