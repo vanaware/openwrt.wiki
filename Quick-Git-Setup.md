@@ -48,3 +48,12 @@ git config --global user.email "my@email.address"
 git add -i    
 git commit --signoff    
 git push --all    
+
+
+***
+list all branches    
+git branch    
+  lede-17.01    
+* lede-17.01.04-tl-mr3420-v1-uboot    
+  lede-17.01.04-tl-mr3420-v1-usbmount    
+  master    

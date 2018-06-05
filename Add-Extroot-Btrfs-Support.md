@@ -5,7 +5,11 @@ link: https://openwrt.org/docs/guide-developer/feeds
 link: https://wiki.openwrt.org/doc/howtobuild/single.package    
 link: https://wiki.openwrt.org/doc/howto/build.a.package    
 
-### Step into source file
+### Change fstools makefile to newer version
+link: https://git.openwrt.org/?p=project/fstools.git;a=commit    
+Link ahead has most updated version of fstools    
+Take note of commit	dd02dad332958575cc52e60c78ef10ef2b5aaced    
+Change file Makefile
 ```bash
 cd ~/openwrt    
 git pull  
@@ -24,16 +28,29 @@ make download
 FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s tools/install
 FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s toolchain/install
 FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s target/compile
-FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/prepare
+
+nano package/system/fstools/Makefile
+
+#PKG_SOURCE_VERSION:=bdcb075fafdac0bfe3207c23f64acd58432bad86    
+PKG_SOURCE_VERSION:=dd02dad332958575cc52e60c78ef10ef2b5aaced    
+
+FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/fstools/prepare 
+
+cd build_dir/target-mips_24kc_musl-1.1.16/fstools-2017-06-30-dd02dad3/
+
+```
+
+### Or Step into source file
+```bash
 
 cd build_dir/target-mips_24kc_musl-1.1.16/fstools-2017-06-30-bdcb075f/
 nano block.c
 
-./script/feeds install block-mount
+./scripts/feeds install block-mount
 
-FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/compile
-FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/install
-FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/index
+FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/fstools/compile
+FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/fstools/install
+FORCE_UNSAFE_CONFIGURE=1 make -j5 V=s package/fstools/index
 
 
 ```
