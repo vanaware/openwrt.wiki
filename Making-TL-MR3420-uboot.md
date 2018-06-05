@@ -53,7 +53,7 @@ exit
 
 original link : link: http://ge.tt/4cpMxnn2/v/1
 
-[Download from here](files/breed-ar724x-r1009-english.bin "breed-ar724x-r1009-english.bin)
+[Download from here](files/breed-ar724x-r1009-english.bin "breed-ar724x-r1009-english.bin")
 
 ```bash
 scp breed-ar724x-r1009-english.bin root@192.168.1.1:/tmp
