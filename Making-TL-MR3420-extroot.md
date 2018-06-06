@@ -183,7 +183,7 @@ uci set fstab.rootfs=mount
 uci set fstab.rootfs.target='/'
 uci set fstab.rootfs.fstype='btrfs'
 uci set fstab.rootfs.device="/dev/sda"
-uci set fstab.rootfs.options='subvol=/rootfs'
+uci set fstab.rootfs.options='subvol=/rootfs,noatime,nodiratime,ssd_spread,noacl,space_cache,degraded,discard'
 uci set fstab.rootfs.enabled='1'
 # Make usb overlay
 uci get fstab.overlay && uci delete fstab.overlay

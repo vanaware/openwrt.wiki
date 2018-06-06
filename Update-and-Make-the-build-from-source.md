@@ -39,16 +39,22 @@ ls ~/openwrt/bin/targets/ar71xx/generic/ -la
 cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.config  
 scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.diffconfig    
 mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1.manifest    
-cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin
-
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin  
 ```
 ### Save config and results for later use btrfs filesystem
 ```bash
 cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.config  
 scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.diffconfig    
 mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2.manifest    
-cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v2-sysupgrade.bin 
+```
 
+### Save config and results for later use btrfs, f2fs or ext4 filesystem
+```bash
+cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v3.config  
+scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v3.diffconfig  
+mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v3.manifest  
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-sysupgrade.bin lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v3-sysupgrade.bin   
 ```
 
 ### Save config and results for later use rootfs filesystem
@@ -56,6 +62,5 @@ cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1
 cp .config lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.config  
 scripts/diffconfig.sh > lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.diffconfig    
 mv bin/targets/ar71xx/generic/*.manifest lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.manifest    
-cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-device-tl-mr3420-v1-rootfs.tar.gz lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.tar.gz
-
+cp ~/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-device-tl-mr3420-v1-rootfs.tar.gz lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-rootfs.tar.gz  
 ```
