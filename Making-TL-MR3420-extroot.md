@@ -69,9 +69,8 @@ ls /tmp
 sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin  
 
 # or with factory.bin
-scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-factory.bin root@192.168.1.2:/tmp
-mtd -r write /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-factory.bin  firmware
-
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/ar71xx/generic/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-squashfs-factory.bin root@192.168.1.1:/mnt/data/factory.bin
+mtd -r write /mnt/data/factory.bin firmware
 ```
 
 ### Enter into openwrt and force extroot with f2fs filesystem
@@ -224,7 +223,16 @@ reboot
 
 ### FSTAB EXAMPLE
 
-file located at: /etc/config/fstab
+file located at: /etc/config/fstab    
+
+cd ~/openwrt    
+python -m SimpleHTTPServer    
+cd /etc/config
+rm fstab
+wget http://192.168.1.35:8000/fstab
+mkdir /overlay-boot
+mkdir -p /mnt/data
+scp ~/openwrt/fstab/fstab root@192.168.1.1:/etc/config/
 
 ```Bash
 cat /etc/config/fstab
