@@ -70,3 +70,10 @@ Or just net cat:
 
 nc -u -p 6666 -v 192.168.1.1 6666
 
+In other words ...   
+IP address computer network connection is set to automatically    
+Power off the router    
+Press the reset button or WPS key    
+Turn on the router, if you see the router part or all of the LED flash 4 times    
+Plug in ethernet cable, open browser : 192.168.1.1    
+

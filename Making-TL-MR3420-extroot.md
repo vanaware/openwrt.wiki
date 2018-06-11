@@ -67,6 +67,11 @@ scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bi
 ssh root@192.168.1.2
 ls /tmp
 sysupgrade -d 5 -v /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-sysupgrade.bin  
+
+# or with factory.bin
+scp ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-factory.bin root@192.168.1.2:/tmp
+mtd -r write /tmp/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-v1-factory.bin  firmware
+
 ```
 
 ### Enter into openwrt and force extroot with f2fs filesystem
@@ -215,4 +220,66 @@ EOF
 umount /mnt/extroot
 sync
 reboot
+```
+
+### FSTAB EXAMPLE
+
+file located at: /etc/config/fstab
+
+```Bash
+cat /etc/config/fstab
+
+config global
+	option anon_swap '0'
+	option anon_mount '0'
+	option check_fs '1'
+	option delay_root '15'
+	option auto_swap '0'
+	option auto_mount '0'
+
+config swap 'diskswap'
+	option device '/dev/sda1'
+	option enabled '1'
+
+config mount 'jffs2'
+	option target '/overlay-boot'
+	option fstype 'jffs2'
+	option device '/dev/mtdblock3'
+	option options 'rw,sync'
+	option enabled '1'
+
+config mount 'f2fs'
+	option target '/'
+	option fstype 'f2fs'
+	option device '/dev/sda2'
+	option options 'rw,noatime,sync,background_gc=sync,nouser_xattr,fastboot'
+	option enabled '0'
+
+config mount 'btrfs'
+	option target '/'
+	option fstype 'btrfs'
+	option device '/dev/sda4'
+	option options 'subvol=/rootfs,noatime,nodiratime,ssd_spread,noacl,space_cache,degraded,discard'
+	option enabled '0'
+
+config mount 'ext4'
+	option target '/'
+	option fstype 'ext4'
+	option device '/dev/sda3'
+	option options 'rw'
+	option enabled '0'
+
+config mount 'overlay'
+	option target '/overlay'
+	option fstype 'btrfs'
+	option device '/dev/sda4'
+	option options 'subvol=/overlay'
+	option enabled '0'
+
+config mount 'data'
+	option target '/mnt/data'
+	option fstype 'btrfs'
+	option device '/dev/sda4'
+	option options 'subvol=/data,noatime,nodiratime,ssd_spread,noacl,space_cache,degraded,discard'
+	option enabled '1'
 ```
