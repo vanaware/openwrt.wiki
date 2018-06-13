@@ -12,12 +12,12 @@ On an Debian Machine execute the following commands to prepare an usb pendrive w
 ### Make pendrive at /dev/sdg an f2fs filesystem
 ```Bash
 # erase partition table
-sudo dd if=/dev/zero of=/dev/sdg bs=1M count=1
-sudo wipefs /dev/sdg
+sudo dd if=/dev/zero of=/dev/sdh bs=1M count=1
+sudo wipefs /dev/sdh
 
 # sdg1 is 'swap'
 # sdg2 is 'root'
-sudo fdisk /dev/sdg <<EOF
+sudo fdisk /dev/sdh <<EOF
 o
 n
 p
@@ -28,6 +28,11 @@ n
 p
 2
 
++4096M
+n
+p
+3
+
 
 t
 1
@@ -35,27 +40,23 @@ t
 w
 EOF
 
-sudo mkswap -L swap /dev/sdg1
-sudo mkfs.f2fs -l f2fs /dev/sdg2
+sudo mkswap -L swap /dev/sdh1
+sudo mkfs.f2fs -l f2fs /dev/sdh2
 
-sudo blkid /dev/sdg*
-
-/dev/sdg: PTUUID="dd827163" PTTYPE="dos"
-/dev/sdg1: LABEL="swap" UUID="4a89bbb5-4c12-4da3-88ef-8d501ea9ce1c" TYPE="swap" PARTUUID="dd827163-01"
-/dev/sdg2: LABEL="root" UUID="4119ff2c-0a95-4e65-996b-6fdcdb9ccb49" TYPE="f2fs" PARTUUID="dd827163-02"
-
-
-sudo mkfs.btrfs -f -d dup -m dup -L btrfs /dev/sdg3
+sudo mkfs.btrfs -f -d dup -m dup -L btrfs /dev/sdh3
 sudo mkdir -p /mnt/usb/
-sudo mount -t btrfs /dev/sdg3 /mnt/usb/
+sudo mount -t btrfs /dev/sdh3 /mnt/usb/
 sudo btrfs subvolume create /mnt/usb/data
 sudo umount /mnt/usb
 
+sudo blkid /dev/sdh*
+/dev/sdh: PTUUID="4d635f9f" PTTYPE="dos"
+/dev/sdh1: LABEL="swap" UUID="ac9e487e-a7c8-4f0e-8c50-3966862d9f52" TYPE="swap" PARTUUID="4d635f9f-01"
+/dev/sdh2: LABEL="f2fs" UUID="fddafe01-a4b4-4dd7-ab6c-4503f11eef5f" TYPE="f2fs" PARTUUID="4d635f9f-02"
+/dev/sdh3: LABEL="btrfs" UUID="fd2a134e-59fc-4f57-af19-1f0fe634eb7d" UUID_SUB="37760c04-1eef-4be7-8008-7a3fa50468ed" TYPE="btrfs" PARTUUID="4d635f9f-03"
 
-sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-sysupgrade.bin ~/openwrt/
-sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-factory.bin  ~/openwrt/
-
-sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount-*.bin
+sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount* ~/openwrt/
+sudo chmod 777 ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-usbmount*.bin
 ```
 
 ### Transfer files to upgrade openwrt for f2fs filesystem
