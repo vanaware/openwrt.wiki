@@ -23,7 +23,7 @@ n
 p
 1
 
-+64M
++128M
 n
 p
 2
@@ -200,4 +200,13 @@ config mount 'data'
 	option device '/dev/sda3'
 	option options 'subvol=/data,noatime,nodiratime,ssd_spread,noacl,space_cache,degraded,discard'
 	option enabled '1'
+```
+
+### Back whole system example
+
+```Bash
+opkg update
+opkg install tar
+cd /
+tar -cvpzf rootfs.tar.gz --exclude=/rootfs.tar.gz --one-file-system / 
 ```
