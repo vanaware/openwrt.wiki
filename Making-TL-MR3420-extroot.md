@@ -15,8 +15,8 @@ On an Debian Machine execute the following commands to prepare an usb pendrive w
 sudo dd if=/dev/zero of=/dev/sdh bs=1M count=1
 sudo wipefs /dev/sdh
 
-# sdg1 is 'swap'
-# sdg2 is 'root'
+# sdh1 is 'swap'
+# sdh2 is 'root'
 sudo fdisk /dev/sdh <<EOF
 o
 n
@@ -130,7 +130,7 @@ reboot
 
 ### Using rootfs.tar.gz
 ```Bash
-sudo mount -t f2fs /dev/sdg2 /mnt/usb
+sudo mount -t f2fs /dev/sdh2 /mnt/usb
 sudo tar -xvf ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-rootfs.tar.gz -C /mnt/usb/    
 ```
 

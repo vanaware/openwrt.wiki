@@ -44,7 +44,7 @@ git config --global user.email "my@email.address"
 
 
 
-***
+Add modifications and push changes
 git add -i    
 git commit --signoff    
 git push --all    
@@ -57,3 +57,6 @@ git branch
 * lede-17.01.04-tl-mr3420-v1-uboot    
   lede-17.01.04-tl-mr3420-v1-usbmount    
   master    
+
+Renomear Branch     
+git branch -m lede-17.01.04-tl-mr3420-v1-rootfs  lede-17.01.04-u35wf

@@ -9,13 +9,19 @@ Find for word "Depends: kernel"
 
 For example: **Depends: kernel (=4.4.92-1-45d282495a15974d60f8edb091d0e2a9)**    
 
-save file .vermagic with number: 45d282495a15974d60f8edb091d0e2a9
+save file .vermagic with number: 
+* ar71xx generic targets = 45d282495a15974d60f8edb091d0e2a9
+* ramips MT7620 targets =  e19b9950ed08c60448d97dc11fbd6537
 
 ```Bash
 cd ~/openwrt   
 echo "45d282495a15974d60f8edb091d0e2a9" > .vermagic   
 cat .vermagic  
 45d282495a15974d60f8edb091d0e2a9  
+
+echo "e19b9950ed08c60448d97dc11fbd6537" > .vermagic 
+
+
 ```
 
 Now open file ~/openwrt/include/kernel-defaults.mk    
