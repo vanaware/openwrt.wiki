@@ -210,3 +210,10 @@ opkg install tar
 cd /
 tar -cvpzf rootfs.tar.gz --exclude=/rootfs.tar.gz --one-file-system / 
 ```
+
+### Move files one by one example
+
+```Bash
+find /mnt/data/media/ -name '*' -exec mv -v {} /mnt/data/data/media/ \;
+
+```
