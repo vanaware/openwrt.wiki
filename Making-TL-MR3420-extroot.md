@@ -215,5 +215,7 @@ tar -cvpzf rootfs.tar.gz --exclude=/rootfs.tar.gz --one-file-system /
 
 ```Bash
 find /mnt/data/media/ -name '*' -exec mv -v {} /mnt/data/data/media/ \;
-
+cd /mnt/data/
+find media/ -name '*' -print0 | xargs -0 -I% bash -c 'if [ -d "%" ]; then echo mkdir "./data/%"; else echo mv "%" "./da
+ta/%";fi'
 ```
