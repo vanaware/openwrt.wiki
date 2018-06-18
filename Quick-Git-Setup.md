@@ -20,7 +20,7 @@ upstream	https://github.com/lede-project/source.git (push)
 git push -u origin master  
 
 
-***
+## Get changes from upstream
 git fetch upstream    
 git checkout master    
 git merge upstream/master  
@@ -30,33 +30,51 @@ git checkout lede-17.01
 git merge upstream/lede-17.01   
 git push -u origin lede-17.01    
 
-***
+
+## Create new branch
+### copy from latest version of a branch
 git checkout lede-17.01  
 git checkout -b lede-17.01-tl-mr3420-v1-usbmount lede-17.01  
 git push -u origin lede-17.01-tl-mr3420-v1-usbmount   
-
+### copy from specific version of a branch = version 17.01.4
 git checkout -b lede-17.01.04-tl-mr3420-v1-usbmount 444add156f2a6d92fc15005c5ade2208a978966c    
 git push -u origin lede-17.01.04-tl-mr3420-v1-usbmount     
 
-***
+## Set global user
 git config --global user.name "my name"   
 git config --global user.email "my@email.address"   
 
 
 
-Add modifications and push changes
+##Add modifications and push changes
 git add -i    
 git commit --signoff    
 git push --all    
 
 
-***
-list all branches    
+
+##List all branches    
 git branch    
   lede-17.01    
 * lede-17.01.04-tl-mr3420-v1-uboot    
   lede-17.01.04-tl-mr3420-v1-usbmount    
   master    
 
-Renomear Branch     
+##Renomear Branch     
 git branch -m lede-17.01.04-tl-mr3420-v1-rootfs  lede-17.01.04-u35wf
+
+
+##Update Files from upstream on a forked repository    
+###Existing branches    
+git fetch upstream
+git checkout master
+git merge upstream/master
+git push --all
+git checkout lede-17.01
+git merge upstream/lede-17.01
+git push --all
+
+###New Branches   
+git checkout openwrt-18.06
+git merge upstream/openwrt-18.06
+git push -u origin openwrt-18.06  

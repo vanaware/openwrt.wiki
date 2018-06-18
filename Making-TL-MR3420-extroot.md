@@ -214,8 +214,8 @@ tar -cvpzf rootfs.tar.gz --exclude=/rootfs.tar.gz --one-file-system /
 ### Move files one by one example
 
 ```Bash
-find /mnt/data/media/ -name '*' -exec mv -v {} /mnt/data/data/media/ \;
+opkg update
+opkg install findutils-xargs --force-overwrite
 cd /mnt/data/
-find media/ -name '*' -print0 | xargs -0 -I% bash -c 'if [ -d "%" ]; then echo mkdir "./data/%"; else echo mv "%" "./da
-ta/%";fi'
+find media/ -name '*' -print0 | xargs -0 -I% ash -c 'if [ -d "%" ]; then mkdir "./data/%"; else mv "%" "./data/%";fi'
 ```
