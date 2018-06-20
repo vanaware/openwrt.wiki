@@ -242,3 +242,23 @@ linux-4.4.92/arch/arm/boot/dts/kirkwood-iomega_ix2_200.dts
 
 ```
 
+### Uboot comand to write to nand flash
+```Bash
+setenv mainlineLinux yes
+setenv arcNumber 1682 
+saveenv
+reset
+
+setenv serverip 192.168.1.31
+setenv ipaddr 192.168.1.13 or dhcp
+nand info
+
+tftpboot 0x2000000 factory.bin
+nand write.e 0x2000000 0x100000 0x300000 <--- este é o size de um kernel apenas use o size do arquivo factory.bin
+
+setenv bootargs_console ''
+setenv bootcmd 'setenv bootargs $(bootargs_console); nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
+saveenv
+reset
+
+```

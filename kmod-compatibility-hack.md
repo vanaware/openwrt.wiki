@@ -12,6 +12,7 @@ For example: **Depends: kernel (=4.4.92-1-45d282495a15974d60f8edb091d0e2a9)**
 save file .vermagic with number: 
 * ar71xx generic targets = 45d282495a15974d60f8edb091d0e2a9
 * ramips MT7620 targets =  e19b9950ed08c60448d97dc11fbd6537
+* kirkwood generic targets = b8bd86f60f584e07b50723333348e36e
 
 ```Bash
 cd ~/openwrt   
@@ -21,7 +22,7 @@ cat .vermagic
 
 echo "e19b9950ed08c60448d97dc11fbd6537" > .vermagic 
 
-
+echo "b8bd86f60f584e07b50723333348e36e" > .vermagic 
 ```
 
 Now open file ~/openwrt/include/kernel-defaults.mk    
