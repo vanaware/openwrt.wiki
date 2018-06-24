@@ -25,9 +25,9 @@ git pull
 ```
 ### Change config file
 ```bash 
-wget https://downloads.lede-project.org/releases/17.01.4/targets/ramips/mt7620/config.seed 
-cp config.seed .config   
-#cp lede-17.01.4-ramips-mt7620-u35wf.diffconfig .config        
+#wget https://downloads.lede-project.org/releases/17.01.4/targets/ramips/mt7620/config.seed 
+#cp config.seed .config   
+cp lede-17.01.4-ramips-mt7620-u35wf.diffconfig .config        
 make defconfig    
 make oldconfig    
 make menuconfig    
