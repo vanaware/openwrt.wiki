@@ -46,7 +46,8 @@ cp .config lede-17.01.4-ramips-mt7620-u35wf.config
 scripts/diffconfig.sh > lede-17.01.4-ramips-mt7620-u35wf.diffconfig    
 mv bin/targets/ramips/mt7620/*.manifest lede-17.01.4-ramips-mt7620-u35wf.manifest    
 cp ~/openwrt/bin/targets/ramips/mt7620/lede-17.01.4-ramips-mt7620-u35wf-squashfs-sysupgrade.bin lede-17.01.4-ramips-mt7620-u35wf-sysupgrade.bin  
-cp ~/openwrt/bin/targets/ramips/mt7620/lede-17.01.4-ramips-mt7620-u35wf-squashfs-factory.bin lede-17.01.4-ramips-mt7620-u35wf-factory.bin 
+cp ~/openwrt/bin/targets/ramips/mt7620/lede-17.01.4-ramips-mt7620-u35wf-squashfs-factory.bin lede-17.01.4-ramips-mt7620-u35wf-factory.bin   
+cp ~/openwrt/bin/targets/ramips/mt7620/lede-17.01.4-ramips-mt7620-device-u35wf-rootfs.tar.gz lede-17.01.4-ramips-mt7620-u35wf-rootfs.tar.gz   
 ```
 
 ### Transfer files to upgrade openwrt 
@@ -136,7 +137,7 @@ uci set fstab.ext4=mount
 uci set fstab.ext4.target='/'
 uci set fstab.ext4.fstype='ext4'
 uci set fstab.ext4.device="/dev/sda1"
-uci set fstab.ext4.options='rw,noatime,nodiratime,noacl,data=ordered,errors=continue'
+uci set fstab.ext4.options='rw,noatime,nodiratime,noacl,data=ordered,errors=continue,discard
 uci set fstab.ext4.enabled='1'
 uci commit fstab
 
@@ -152,3 +153,11 @@ sync
 reboot
 ```
 
+### Using rootfs.tar.gz
+```Bash
+sudo mount -t f2fs /dev/sdh2 /mnt/usb
+#sudo mount -t ext4 /dev/sdh3 /mnt/usb
+sudo tar -xvf ~/openwrt/lede-17.01.4-ramips-mt7620-u35wf-rootfs.tar.gz -C /mnt/usb/    
+sudo umount /mnt/usb
+
+```
