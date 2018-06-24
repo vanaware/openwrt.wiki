@@ -157,6 +157,7 @@ reboot
 ```Bash
 sudo mount -t f2fs /dev/sdh2 /mnt/usb
 #sudo mount -t ext4 /dev/sdh3 /mnt/usb
+sudo rm -fr /mnt/usb/*
 sudo tar -xvf ~/openwrt/lede-17.01.4-ramips-mt7620-u35wf-rootfs.tar.gz -C /mnt/usb/    
 sudo umount /mnt/usb
 

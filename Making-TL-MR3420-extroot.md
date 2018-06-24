@@ -120,6 +120,7 @@ mkdir -p /tmp/extroot/
 mount -t f2fs /dev/sda2 /tmp/extroot
 mkdir -p /tmp/introot
 mount --bind / /tmp/introot
+sudo rm -fr /tmp/extroot/*
 tar -C /tmp/introot -cvf - . | tar -C /tmp/extroot -xf -
 umount /tmp/introot
 umount /tmp/extroot
@@ -131,6 +132,7 @@ reboot
 ### Using rootfs.tar.gz
 ```Bash
 sudo mount -t f2fs /dev/sdh2 /mnt/usb
+sudo rm -fr /mnt/usb/*
 sudo tar -xvf ~/openwrt/lede-17.01.4-ar71xx-generic-tl-mr3420-v1-rootfs.tar.gz -C /mnt/usb/    
 sudo umount /mnt/usb
 
