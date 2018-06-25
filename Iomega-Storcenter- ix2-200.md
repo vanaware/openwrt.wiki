@@ -52,15 +52,27 @@ mv bin/targets/kirkwood/generic/*.manifest lede-17.01.4-kirkwood-iomega_ix2_200.
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.bin lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.bin  
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin 
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar
-cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage lede-17.01.4-kirkwood-iomega_ix2_200-uInitrd.bin 
-cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage lede-17.01.4-kirkwood-iomega_ix2_200-uImage.bin 
+cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage
+cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage lede-17.01.4-kirkwood-iomega_ix2_200-uImage 
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi 
 
 ```
+### Prepare to flash openwrt
+```Bash
+/srv/tftp
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin /srv/tftp/factory.bin
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage /srv/tftp/initramfs-uImage
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /srv/tftp/uImage
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi /srv/tftp/rootfs.ubi
 
+screen /dev/ttyUSB0 115200
+```
 
 ### Uboot comand to write to nand flash
 ```Bash
+help
+printenv
+
 setenv mainlineLinux yes
 setenv arcNumber 1682 
 saveenv
@@ -70,10 +82,21 @@ setenv serverip 192.168.1.35
 setenv ipaddr 192.168.1.13 or dhcp
 nand info
 
+tftpboot 0x00800000 initramfs-uImage
+bootm 0x00800000
+
 tftpboot 0x2000000 factory.bin
 nand write.e 0x2000000 0x100000 0x1F00000
 setenv bootargs_console ''
 setenv bootcmd 'setenv bootargs $(bootargs_console); nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
+saveenv
+reset
+
+tftpboot 0x01100000 rootfs.ubi
+nand write.e 0x01100000 0x400000 0x1C00000
+tftpboot 0x2000000 factory.bin
+nand write.e 0x2000000 0x100000 0x300000
+setenv bootcmd 'setenv bootargs ''; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
 saveenv
 reset
 
