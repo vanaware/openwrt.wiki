@@ -91,9 +91,11 @@ setenv arcNumber 1682
 saveenv
 reset
 
-usb start
 setenv bootargs 'console=ttyS0,115200n8 root=/dev/sda3'
-ext2load usb 0:3 0x00800000 /uImage
+usb start
+usb part
+ext2ls usb 0:2
+ext2load usb 0:2 0x00800000 /uImage
 bootm 0x00800000
 
 setenv serverip 192.168.1.35
