@@ -55,11 +55,22 @@ cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-s
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage lede-17.01.4-kirkwood-iomega_ix2_200-uImage 
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi 
-
+cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-device-iomega-ix2-200-rootfs.tar.gz lede-17.01.4-kirkwood-iomega-ix2-200-rootfs.tar.gz 
 ```
+### Prepare USB pendrive
+```Bash
+#sudo mount -t f2fs /dev/sdh2 /mnt/usb
+sudo mount -t ext4 /dev/sdh3 /mnt/usb
+sudo rm -fr /mnt/usb/*
+sudo tar -xvf ~/openwrt/lede-17.01.4-kirkwood-iomega-ix2-200-rootfs.tar.gz -C /mnt/usb/   
+sudo cp ~/openwrt/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /mnt/usb/uImage
+sudo cp ~/openwrt/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi /mnt/usb/rootfs.ubi 
+sudo umount /mnt/usb
+```
+
 ### Prepare to flash openwrt
 ```Bash
-/srv/tftp
+sudo ls /srv/tftp
 sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin /srv/tftp/factory.bin
 sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage /srv/tftp/initramfs-uImage
 sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /srv/tftp/uImage
@@ -80,19 +91,13 @@ setenv arcNumber 1682
 saveenv
 reset
 
-setenv serverip 192.168.1.35
-setenv ipaddr 192.168.1.13 or dhcp
-setenv bootargs 'console=ttyS0,115200n8 root=/dev/ram rw'
-tftpboot 0x00800000 initramfs-uImage
+usb start
+setenv bootargs 'console=ttyS0,115200n8 root=/dev/sda3'
+ext2load usb 0:3 0x00800000 /uImage
 bootm 0x00800000
 
-tftpboot 0x2000000 factory.bin
-nand write.e 0x2000000 0x100000 0x1F00000
-setenv bootargs_console 'console=ttyS0,115200n8 ubi.mtd=3 root=ubi0:rootfs rootfstype=ubifs rw'
-setenv bootcmd 'setenv bootargs $(bootargs_console); nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
-saveenv
-reset
-
+setenv serverip 192.168.1.35
+setenv ipaddr 192.168.1.13
 tftpboot 0x01100000 rootfs.ubi
 nand write.e 0x01100000 0x400000 0x1C00000
 tftpboot 0x2000000 uImage
