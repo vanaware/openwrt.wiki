@@ -1,4 +1,4 @@
-# Iomega Storcenter ix2-200
+# Openwrt at Iomega Storcenter ix2-200
 Compile OpenWrt for kirkwood Iomega Storcenter ix2-200    
 
 link: <a href="http://www.cs.cmu.edu/~./ecc/old-dockstar-howto.html">http://www.cs.cmu.edu/~./ecc/old-dockstar-howto.html</a>    
@@ -65,6 +65,8 @@ sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/l
 sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /srv/tftp/uImage
 sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi /srv/tftp/rootfs.ubi
 
+sudo gpasswd --add username dialout
+reboot
 screen /dev/ttyUSB0 115200
 ```
 
@@ -72,7 +74,7 @@ screen /dev/ttyUSB0 115200
 ```Bash
 help
 printenv
-
+nand info
 setenv mainlineLinux yes
 setenv arcNumber 1682 
 saveenv
@@ -80,23 +82,22 @@ reset
 
 setenv serverip 192.168.1.35
 setenv ipaddr 192.168.1.13 or dhcp
-nand info
-
+setenv bootargs 'console=ttyS0,115200n8 root=/dev/ram rw'
 tftpboot 0x00800000 initramfs-uImage
 bootm 0x00800000
 
 tftpboot 0x2000000 factory.bin
 nand write.e 0x2000000 0x100000 0x1F00000
-setenv bootargs_console ''
+setenv bootargs_console 'console=ttyS0,115200n8 ubi.mtd=3 root=ubi0:rootfs rootfstype=ubifs rw'
 setenv bootcmd 'setenv bootargs $(bootargs_console); nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
 saveenv
 reset
 
 tftpboot 0x01100000 rootfs.ubi
 nand write.e 0x01100000 0x400000 0x1C00000
-tftpboot 0x2000000 factory.bin
+tftpboot 0x2000000 uImage
 nand write.e 0x2000000 0x100000 0x300000
-setenv bootcmd 'setenv bootargs ''; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
+setenv bootcmd 'setenv bootargs console=ttyS0,115200n8 ubi.mtd=3 root=ubi0:rootfs rootfstype=ubifs rw; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
 saveenv
 reset
 
