@@ -49,63 +49,77 @@ ls bin/targets/kirkwood/generic -la
 cp .config lede-17.01.4-kirkwood-iomega_ix2_200.config  
 scripts/diffconfig.sh > lede-17.01.4-kirkwood-iomega_ix2_200.diffconfig    
 mv bin/targets/kirkwood/generic/*.manifest lede-17.01.4-kirkwood-iomega_ix2_200.manifest    
-cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.bin lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.bin  
-cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin 
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage lede-17.01.4-kirkwood-iomega_ix2_200-uImage 
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi 
-cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-device-iomega-ix2-200-rootfs.tar.gz lede-17.01.4-kirkwood-iomega-ix2-200-rootfs.tar.gz 
 ```
 ### Prepare USB pendrive
 ```Bash
-#sudo mount -t f2fs /dev/sdh2 /mnt/usb
-sudo mount -t ext4 /dev/sdh3 /mnt/usb
-sudo rm -fr /mnt/usb/*
-sudo tar -xvf ~/openwrt/lede-17.01.4-kirkwood-iomega-ix2-200-rootfs.tar.gz -C /mnt/usb/   
-sudo cp ~/openwrt/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /mnt/usb/uImage
-sudo cp ~/openwrt/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi /mnt/usb/rootfs.ubi 
+sudo bash
+fdisk /dev/sdh <<EOF
+o
+n
+p
+1
+
+
+w
+q
+EOF
+mkfs.ext2 -L ext2 /dev/sdh1
+mount -t ext2 /dev/sdh1 /mnt/usb
+rm -fr /mnt/usb/*
+tar -vxf /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar sysupgrade-iomega_ix2_200/root -O | cat >> root.squashfs
+unsquashfs -f -d /mnt/usb/ root.squashfs
+rm -f root.squashfs
+tar -vxf /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar sysupgrade-iomega_ix2_200/kernel -O | cat >> /mnt/usb/uImage
+cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi /mnt/usb/
 sudo umount /mnt/usb
 ```
 
 ### Prepare to flash openwrt
 ```Bash
 sudo ls /srv/tftp
-sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-factory.bin /srv/tftp/factory.bin
-sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage /srv/tftp/initramfs-uImage
-sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /srv/tftp/uImage
-sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi /srv/tftp/rootfs.ubi
+sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage /srv/tftp/initramfs-uImage
+sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /srv/tftp/uImage
 
 sudo gpasswd --add username dialout
 reboot
 screen /dev/ttyUSB0 115200
 ```
 
+### Uboot comand to access via usb pendrive
+```Bash
+
+setenv bootcmd 'setenv bootargs console=ttyS0,115200n8 root=/dev/sda1; usb start; ext2load usb 0:1 0x00800000 /uImage; bootm 0x00800000'
+run bootcmd
+```
+### Prepare ubi mtd
+```Bash
+cat /proc/mtd
+ubiformat /dev/mtd3
+ubiformat /dev/mtd3 -f /lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi
+mtd erase kernel
+mtd write /uImage kernel
+```
+
 ### Uboot comand to write to nand flash
 ```Bash
-help
-printenv
-nand info
 setenv mainlineLinux yes
 setenv arcNumber 1682 
 saveenv
 reset
-
-setenv bootargs 'console=ttyS0,115200n8 root=/dev/sda3'
-usb start
-usb part
-ext2ls usb 0:2
-ext2load usb 0:2 0x00800000 /uImage
-bootm 0x00800000
-
 setenv serverip 192.168.1.35
 setenv ipaddr 192.168.1.13
 tftpboot 0x01100000 rootfs.ubi
 nand write.e 0x01100000 0x400000 0x1C00000
 tftpboot 0x2000000 uImage
 nand write.e 0x2000000 0x100000 0x300000
-setenv bootcmd 'setenv bootargs console=ttyS0,115200n8 ubi.mtd=3 root=ubi0:rootfs rootfstype=ubifs rw; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
+setenv console 'console=ttyS0,115200n8'
+setenv mtdparts 'mtdparts=orion_nand:0x100000@0x000000(u-boot)ro,0x20000@0xA0000(u-boot environment)ro,0x300000@0x100000(kernel),0x1C00000@0x400000(ubi)'
+setenv bootargs_root 'noinitrd ubi.mtd=3 root=ubi0:rootfs rootfstype=ubifs rw'
+setenv bootcmd 'setenv bootargs ${console} ${mtdparts} ${bootargs_root}; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
 saveenv
 reset
-
 ```
