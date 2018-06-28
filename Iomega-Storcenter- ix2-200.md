@@ -121,8 +121,24 @@ reset
 ```
 
 ### Upgrade Openwrt
-
+Three ways to upgrade bellow. need more testing on them.
 ```Bash
 sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar root@192.168.1.13:/tmp/
 sysupgrade -d 5 -v /tmp/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar
+
+
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar root@192.168.1.13:/tmp/
+tar xf /tmp/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar sysupgrade-iomega_ix2_200/kernel -O | mtd write - kernel
+#rootfslenght
+tar xf $tar_file sysupgrade-$board_name/root -O | wc -c
+#put lenght ahead
+tar xf /tmp/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar sysupgrade-iomega_ix2_200/root -O | ubiupdatevol /dev/ubi0_0/ -s $rootfs_length -
+
+
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar root@192.168.1.13:/tmp/
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage root@192.168.1.13:/tmp/
+ubiformat /dev/mtd3
+ubiformat /dev/mtd3 -f /tmp/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi
+mtd erase kernel
+mtd write /tmp/lede-17.01.4-kirkwood-iomega_ix2_200-uImage kernel
 ```
