@@ -79,6 +79,7 @@ sudo umount /mnt/usb
 ```
 
 ### Prepare to flash openwrt
+Copy files to ftp server (optional) and enter terminal
 ```Bash
 sudo ls /srv/tftp
 sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage /srv/tftp/initramfs-uImage
@@ -90,12 +91,13 @@ screen /dev/ttyUSB0 115200
 ```
 
 ### Uboot comand to access via usb pendrive
+Access openwrt using the pendrive
 ```Bash
-
 setenv bootcmd 'setenv bootargs console=ttyS0,115200n8 root=/dev/sda1; usb start; ext2load usb 0:1 0x00800000 /uImage; bootm 0x00800000'
 run bootcmd
 ```
 ### Prepare ubi mtd
+log into openwrt and issue commands bellow
 ```Bash
 cat /proc/mtd
 ubiformat /dev/mtd3
@@ -105,20 +107,16 @@ mtd write /uImage kernel
 ```
 
 ### Uboot comand to write to nand flash
+Try both bootargs_root bellow
 ```Bash
 setenv mainlineLinux yes
 setenv arcNumber 1682 
 saveenv
 reset
-setenv serverip 192.168.1.35
-setenv ipaddr 192.168.1.13
-tftpboot 0x01100000 rootfs.ubi
-nand write.e 0x01100000 0x400000 0x1C00000
-tftpboot 0x2000000 uImage
-nand write.e 0x2000000 0x100000 0x300000
 setenv console 'console=ttyS0,115200n8'
 setenv mtdparts 'mtdparts=orion_nand:0x100000@0x000000(u-boot)ro,0x20000@0xA0000(u-boot environment)ro,0x300000@0x100000(kernel),0x1C00000@0x400000(ubi)'
-setenv bootargs_root 'noinitrd ubi.mtd=3 root=ubi0:rootfs rootfstype=ubifs rw'
+setenv bootargs_root 'root=/dev/ubiblock0_1 noinitrd ubi.mtd=3 rootfstype=ubifs rw'
+setenv bootargs_root 'root='
 setenv bootcmd 'setenv bootargs ${console} ${mtdparts} ${bootargs_root}; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
 saveenv
 reset
