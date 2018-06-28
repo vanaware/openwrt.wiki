@@ -50,7 +50,6 @@ cp .config lede-17.01.4-kirkwood-iomega_ix2_200.config
 scripts/diffconfig.sh > lede-17.01.4-kirkwood-iomega_ix2_200.diffconfig    
 mv bin/targets/kirkwood/generic/*.manifest lede-17.01.4-kirkwood-iomega_ix2_200.manifest    
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar
-cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage lede-17.01.4-kirkwood-iomega_ix2_200-uImage 
 cp ~/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-rootfs.ubi 
 ```
@@ -82,7 +81,6 @@ sudo umount /mnt/usb
 Copy files to ftp server (optional) and enter terminal
 ```Bash
 sudo ls /srv/tftp
-sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-initramfs-uImage /srv/tftp/initramfs-uImage
 sudo cp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-uImage /srv/tftp/uImage
 
 sudo gpasswd --add username dialout
@@ -120,4 +118,11 @@ setenv bootargs_root 'root='
 setenv bootcmd 'setenv bootargs ${console} ${mtdparts} ${bootargs_root}; nand read.e 0x800000 0x100000 0x300000; bootm 0x00800000'
 saveenv
 reset
+```
+
+### Upgrade Openwrt
+
+```Bash
+sudo scp /var/lib/lxc/openwrt/rootfs/root/openwrt/bin/targets/kirkwood/generic/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar root@192.168.1.13:/tmp/
+sysupgrade -d 5 -v /tmp/lede-17.01.4-kirkwood-iomega_ix2_200-squashfs-sysupgrade.tar
 ```
