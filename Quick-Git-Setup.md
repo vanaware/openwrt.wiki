@@ -51,6 +51,10 @@ git add -i
 git commit --signoff    
 git push --all    
 
+###Add modifications to the same commit
+git add -i     
+git commit --amend    
+git push --force    
 
 
 ##List all branches    
