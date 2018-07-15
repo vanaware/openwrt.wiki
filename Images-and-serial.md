@@ -5,7 +5,7 @@ To connect to serial port of Kimax U35WF connect UART TTL cable at:
 * Green Wire TX = pin 7 (outside)
 * White Wire RX = pin 6 (outside)
 
-Use may use a cable with PL2303 like this one= http://s.aliexpress.com/2Q3eu2Q7    
+You may use a cable with PL2303 like this one= http://s.aliexpress.com/2Q3eu2Q7    
 And follow this picture also =  http://postimg.org/image/l6xt09hrj    
 
 Two types of serial connection:    

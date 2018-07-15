@@ -30,6 +30,9 @@ git checkout lede-17.01
 git merge upstream/lede-17.01   
 git push -u origin lede-17.01    
 
+git checkout openwrt-18.06
+git merge upstream/openwrt-18.06
+git push -u origin openwrt-18.06
 
 ## Create new branch
 ### copy from latest version of a branch
