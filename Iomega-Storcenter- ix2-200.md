@@ -5,8 +5,10 @@ link: <a href="http://www.cs.cmu.edu/~./ecc/old-dockstar-howto.html">http://www.
 link: [https://archive.openwrt.org/snapshots/trunk/kirkwood/generic/](https://archive.openwrt.org/snapshots/trunk/kirkwood/generic/)
 
 ## How Branch was created 
+```bash
 git checkout -b lede-17.01.04-iomega_ix2_200 444add156f2a6d92fc15005c5ade2208a978966c    
 git push -u origin lede-17.01.04-iomega_ix2_200
+```
 
 ### Step into source folder
 ```bash
