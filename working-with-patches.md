@@ -22,3 +22,19 @@ quilt refresh
 cd ../../../../
 make target/linux/update package/index V=s
 ```
+
+### Make an package patch
+```Bash
+cd ~/openwrt
+make package/rtl8189fs/{clean,prepare} QUILT=1
+cd build_dir/target-arm_cortex-a7+neon-vfpv4_musl_eabi/linux-sunxi_cortexa7/rtl8189fs-2017-12-19-569bdb91/
+quilt push -a
+quilt new 012-fix-build-regression.patch
+quilt edit os_dep/linux/ioctl_cfg80211.c
+quilt diff
+quilt refresh
+cd ../../../../
+make package/rtl8189fs/update
+
+make package/rtl8189fs/{clean,prepare}
+```

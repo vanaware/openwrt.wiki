@@ -41,7 +41,10 @@ git checkout -b lede-17.01-tl-mr3420-v1-usbmount lede-17.01
 git push -u origin lede-17.01-tl-mr3420-v1-usbmount   
 ### copy from specific version of a branch = version 17.01.4
 git checkout -b lede-17.01.04-tl-mr3420-v1-usbmount 444add156f2a6d92fc15005c5ade2208a978966c    
-git push -u origin lede-17.01.04-tl-mr3420-v1-usbmount     
+git push -u origin lede-17.01.04-tl-mr3420-v1-usbmount  
+### copy from specific version of a branch = version 18.06.0
+git checkout -b openwrt-18.06.0-iomega_ix2_200 03b693064b6ad85ce9c57ab0226b986b09c8eb05   
+git push -u origin openwrt-18.06.0-iomega_ix2_200
 
 ## Set global user
 git config --global user.name "my name"   
@@ -52,7 +55,11 @@ git config --global user.email "my@email.address"
 ##Add modifications and push changes
 git add -i    
 git commit --signoff    
-git push --all    
+git push --all   
+
+##Add modifications same commit
+git commit --amend    
+git push --force    
 
 ###Add modifications to the same commit
 git add -i     
