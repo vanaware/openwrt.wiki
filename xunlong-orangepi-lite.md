@@ -3,7 +3,7 @@
 sunxi: add support for Xunlong Orange Pi Lite
 
 
-To connect to serial port of Kimax U35WF connect UART TTL cable at:
+To connect to serial port of Xunlong Orange Pi Lite connect UART TTL cable at:
 * White Wire RX = pin 1 TX
 * Green Wire TX = pin 2 RX
 * Black Wire GND = pin 3 GND
