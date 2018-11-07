@@ -16,7 +16,7 @@ sudo dd if=/dev/zero of=/dev/sdh bs=1M count=1
 sudo wipefs /dev/sdh
 
 # sdh1 is 'swap'
-# sdh2 is 'root'
+# sdh2 is 'root' 
 sudo fdisk /dev/sdh <<EOF
 o
 n
