@@ -25,7 +25,7 @@ aplay -l
 
 ### Install Music Server and player
 ```
-opkg install mpd-full mpc lame-lib
+opkg install mpd-full mpc lame-lib youtube-dl
 
 ```
 
@@ -45,7 +45,7 @@ sticker_file                    "/mnt/data/mpd/sticker.sql"
 zeroconf_enabled                "yes"
 zeroconf_name                   "OpenWrt15 Music Player"
 password                        "12345678@read,add,control,admin"
-default_permissions             "read"
+default_permissions             "read,add,control,admin"
 
 audio_output {
         type            "alsa"
@@ -88,9 +88,9 @@ mpd
 mpc
 mpc add http://relay3.slayradio.org:8000/
 mpc del 1
-mpc add http://186.227.162.66:9300/stream
-mpc add http://playerservices.streamtheworld.com/api/livestream-redirect/JP_NEWSAAC_SC
-
+MPD_HOST=12345678@localhost mpc add http://186.227.162.66:9300/stream
+youtube-dl -U
+mpc add $(youtube-dl --prefer-insecure -g -f171 Us-TVg40ExM)
 mpc play
 mpc volume 30
 mpc current
