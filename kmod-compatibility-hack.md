@@ -24,7 +24,7 @@ echo "45d282495a15974d60f8edb091d0e2a9" > .vermagic
 cat .vermagic  
 45d282495a15974d60f8edb091d0e2a9  
 
-echo "67b897e79861d89c01af0fcee8f0f7e6" > .vermagic 
+echo "1ac1d7db23ff229f0fbba413388c44ae" > .vermagic 
 
 ```
 
