@@ -206,37 +206,3 @@ config mount 'data'
 	option enabled '1'
 ```
 
-### Back whole system example
-
-```Bash
-opkg update
-opkg install tar
-cd /
-tar -cvpzf rootfs.tar.gz --exclude=/rootfs.tar.gz --one-file-system / 
-
-# if not full tar package just busybox tar
-cat <<EOT >> /tmp/exclude.list
-sys
-tmp
-overlay-boot
-dev
-rom
-var
-mnt
-proc
-EOT
-tar -cvpz -X /tmp/exclude.list -f /tmp/rootfs.tar.gz /
-
-```
-
-### Move files one by one example
-
-```Bash
-opkg update
-opkg install findutils-xargs --force-overwrite
-cd /mnt/data/
-find media/ -name '*' -print0 | xargs -0 -I% ash -c 'if [ -d "%" ]; then mkdir "./data/%"; else mv "%" "./data/%";fi'
-
-find media/ -type f -name '*' -print
-
-```
