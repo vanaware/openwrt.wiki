@@ -38,3 +38,23 @@ make package/rtl8189fs/update
 
 make package/rtl8189fs/{clean,prepare}
 ```
+
+
+### Make an package patch
+```Bash
+cd ~/openwrt
+make package/lcd4linux/{clean,prepare} -j1 V=s QUILT=1
+cd build_dir/target-x86_64_musl/lcd4linux-full/lcd4linux-r1203/
+quilt push -a
+quilt new 200-add-ums8485md-driver.patch    #### or : quilt push 200-add-ums8485md-driver.patch 
+quilt edit drv_Ums8485md.c
+quilt edit drv.c
+quilt edit Makefile.am
+quilt edit drivers.m4
+quilt diff
+quilt refresh
+cd ../../../../
+make package/lcd4linux/update
+
+make package/lcd4linux/{clean,prepare}
+```
