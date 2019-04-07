@@ -39,7 +39,8 @@ find media/ -type f -name '*' -print
 
 ```Bash
 mkdir -p /tmp/extroot/
-mount -t ext4 /dev/sda1 /tmp/extroot
+#mount -t ext4 /dev/sda1 /tmp/extroot
+mount -t btrfs -o subvol=rootfs /dev/sdb /tmp/extroot
 mkdir -p /tmp/introot
 mount --bind / /tmp/introot
 tar -C /tmp/introot -cvf - . | tar -C /tmp/extroot -xf -
