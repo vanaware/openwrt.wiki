@@ -1,5 +1,8 @@
 # LXC at openwrt x86_64 machines
 
+Prepare ext root
+-----
+
 ```
 nano /etc/config/fstab
 config mount 'lxc'
@@ -11,37 +14,70 @@ config mount 'lxc'
 #        option options 'subvol=/containers,noatime,nodiratime,noacl,degraded,nossd,device=/dev/sda,device=/dev/sdb,device=/dev/sdc,device=/dev/sdd' 
         option enabled '1'
 ```
+Building debian images
+-----
 
 ```
-lxc-create --bdev btrfs --name pocketmine -t alpine -- --release edge
-lxc-start -n pocketmine
-lxc-attach -n pocketmine
-lxc-stop -n pocketmine
-
+lxc-create --bdev btrfs --name google -t alpine -- --release edge
+lxc-start -n google
+lxc-attach -n google
+lxc-console -n google
+lxc-stop -n google
 ```
-config file
+config file    
+nano /srv/lxc/google/config
 ```
 lxc.include = /usr/share/lxc/config/alpine.common.conf
-lxc.arch = linux64
+lxc.arch = x86_64
 
 # Container specific configuration
-lxc.rootfs.path = btrfs:/srv/lxc/pocketmine/rootfs
+lxc.rootfs.path = btrfs:/srv/lxc/google/rootfs
 #lxc.rootfs.path = overlayfs:/lower:/upper # specifies that the rootfs should be an overlay with /upper being mounted read-write over a read-only mount of /lower
 
-lxc.uts.name = pocketmine
+lxc.uts.name = google
 
 # Network configuration
 lxc.net.0.type = veth
 lxc.net.0.link = br-lan
 lxc.net.0.flags = up
-lxc.net.0.hwaddr = 7e:db:33:20:f9:31
+lxc.net.0.hwaddr = 42:e7:f9:0e:95:48
+
 
 # Log Level
 # 0 = trace, 1 = debug, 2 = info, 3 = notice, 4 = warn, 5 = error, 6 = critical, 7 = alert, and 8 = fatal
 lxc.log.level = 1
-#lxc.log.file = /root/build-lxc.log
+#lxc.log.file = /srv/lxc/google/google.log
 ```
 
+Install basic software
+
+```
+apk update
+apk add openssh nano
+rc-update add sshd
+/etc/init.d/sshd start
+nano /etc/ssh/sshd_config
+/etc/init.d/sshd restart
+nano /etc/motd
+apk --no-cache add curl python py-crcmod bash libc6-compat openssh-client git gnupg
+CLOUD_SDK_VERSION=241.0.0
+mkdir /google/
+cd /google/
+curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-${CLOUD_SDK_VERSION}-linux-x86_64.tar.gz
+tar xzf google-cloud-sdk-${CLOUD_SDK_VERSION}-linux-x86_64.tar.gz
+rm google-cloud-sdk-${CLOUD_SDK_VERSION}-linux-x86_64.tar.gz
+ln -s /lib /lib64
+cat >> /etc/profile.d/google.sh << \EOF
+  PATH=$PATH:/google/google-cloud-sdk/bin
+EOF
+gcloud init
+gcloud config set core/disable_usage_reporting true
+gcloud config set component_manager/disable_update_check true
+
+```
+
+Building debian images
+-----
 
 ```
 LXC_CACHE_PATH=/srv/lxc/cache lxc-create --bdev btrfs --name build -t debian -- -r buster -a amd64
