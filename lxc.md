@@ -86,7 +86,11 @@ EOF
 nvm install -s --lts=carbon
 nvm alias default node
 gcloud components list
-
+cd /usr/local/share/vanaware/javascript/<project>
+npm install -g firebase-tools
+firebase login --no-localhost
+firebase init
+firebase serve
 ```
 
 Building debian images
