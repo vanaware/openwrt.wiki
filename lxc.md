@@ -36,6 +36,8 @@ lxc.rootfs.path = btrfs:/srv/lxc/google/rootfs
 
 lxc.uts.name = google
 
+lxc.mount.entry=/mnt/data/media/Server/vanaware usr/local/share/vanaware/ none bind 0 0
+
 # Network configuration
 lxc.net.0.type = veth
 lxc.net.0.link = br-lan
@@ -73,7 +75,7 @@ EOF
 gcloud init
 gcloud config set core/disable_usage_reporting true
 gcloud config set component_manager/disable_update_check true
-apk add -U curl bash ca-certificates openssl ncurses coreutils python2 make gcc g++ libgcc linux-headers grep util-linux binutils findutils
+apk add -U screen curl bash ca-certificates openssl ncurses coreutils python2 make gcc g++ libgcc linux-headers grep util-linux binutils findutils
 curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -83,6 +85,7 @@ export NVM_DIR="$HOME/.nvm"
 EOF
 nvm install -s --lts=carbon
 nvm alias default node
+gcloud components list
 
 ```
 
