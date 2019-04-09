@@ -73,6 +73,16 @@ EOF
 gcloud init
 gcloud config set core/disable_usage_reporting true
 gcloud config set component_manager/disable_update_check true
+apk add -U curl bash ca-certificates openssl ncurses coreutils python2 make gcc g++ libgcc linux-headers grep util-linux binutils findutils
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.34.0/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+cat >> /etc/profile.d/nvm.sh << \EOF
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+EOF
+nvm install -s --lts=carbon
+nvm alias default node
 
 ```
 
