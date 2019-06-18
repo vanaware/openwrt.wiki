@@ -14,7 +14,7 @@ config mount 'lxc'
 #        option options 'subvol=/containers,noatime,nodiratime,noacl,degraded,nossd,device=/dev/sda,device=/dev/sdb,device=/dev/sdc,device=/dev/sdd' 
         option enabled '1'
 ```
-Building debian images
+Building alpine images
 -----
 
 ```
