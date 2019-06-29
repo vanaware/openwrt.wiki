@@ -107,3 +107,11 @@ git push --all
 git checkout openwrt-18.06
 git merge upstream/openwrt-18.06
 git push -u origin openwrt-18.06  
+
+###Git workTree
+https://git-scm.com/docs/git-worktree    
+If your repo already contains your branch, you can do:    
+git worktree add <path to branch> <branch name>    
+Or, if that branch isn't created yet and you want to branch off master:    
+git worktree add -b <new branch name> <path to branch> master    
+
