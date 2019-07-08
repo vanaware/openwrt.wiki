@@ -46,9 +46,13 @@ git push -u origin lede-17.01-tl-mr3420-v1-usbmount
 | -------- | ---------------------------------------- |
 | 17.01.4  | 444add156f2a6d92fc15005c5ade2208a978966c | 
 | 17.01.5  | 248b35890339d70d7b43e3b40fba0281f854ed9a | 
-| 17.01.6  | 9a96ec08a953a409b76b1d5f90de183c51937547 | 
+| 17.01.6  | 9a96ec08a953a409b76b1d5f90de183c51937547 |
+| 17.01.7  | 14fb5b4f15c2ea1d3e3912add38a4036088b93fa |
 | 18.06.0  | 03b693064b6ad85ce9c57ab0226b986b09c8eb05 |
 | 18.06.1  | 70255e3d624cd393612069aae0a859d1acbbeeae |
+| 18.06.2  | a02809f61bf9fda0387d37bd05d0bcfe8397e25d |
+| 18.06.3  | 4382d4ce19a95aa0d2ebd098c6b54feced21e7f9 |
+| 18.06.4  | f6429577c5110fe3ad5575c797e884e87027726c |
 
 ### copy from specific version of a branch = version 17.01.4
 git checkout -b lede-17.01.04-tl-mr3420-v1-usbmount 444add156f2a6d92fc15005c5ade2208a978966c    
