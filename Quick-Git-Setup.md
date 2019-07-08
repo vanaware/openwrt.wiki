@@ -53,6 +53,7 @@ git push -u origin lede-17.01-tl-mr3420-v1-usbmount
 | 18.06.2  | a02809f61bf9fda0387d37bd05d0bcfe8397e25d |
 | 18.06.3  | 4382d4ce19a95aa0d2ebd098c6b54feced21e7f9 |
 | 18.06.4  | f6429577c5110fe3ad5575c797e884e87027726c |
+| 19.06.0  | soon |
 
 ### copy from specific version of a branch = version 17.01.4
 git checkout -b lede-17.01.04-tl-mr3420-v1-usbmount 444add156f2a6d92fc15005c5ade2208a978966c    
@@ -105,6 +106,9 @@ git push --all
 git checkout openwrt-18.06    
 git merge upstream/openwrt-18.06    
 git push --all    
+git checkout openwrt-19.07    
+git merge upstream/openwrt-19.07    
+git push --all    
 
 ###New Branches   
 git checkout openwrt-18.06    
@@ -112,11 +116,14 @@ git merge upstream/openwrt-18.06
 git push -u origin openwrt-18.06      
 
 ###Git workTree
-https://git-scm.com/docs/git-worktree    
-If your repo already contains your branch, you can do:    
-git worktree add <path to branch> <branch name>    
-Or, if that branch isn't created yet and you want to branch off master:    
-git worktree add -b <new branch name> <path to branch> master    
+https://git-scm.com/docs/git-worktree   
+https://www.saltycrane.com/blog/2017/05/git-worktree-notes/     
+
+cd /srv/openwrt/master/    
+git worktree add ../openwrt-18.06.1-px4-300d openwrt-18.06.1-px4-300d    
+
+Or, if that branch isn't created yet and you want to branch off 18.06.4 commit    :    
+git worktree add -b openwrt-18.06.4-px4-300d ../openwrt-18.06.4-px4-300d f6429577c5110fe3ad5575c797e884e87027726c    
 
 
 ###Git from Http to SSH
@@ -128,3 +135,8 @@ git remote -v
 origin  git@github.com:vanaware/openwrt.wiki.git (fetch)    
 origin  git@github.com:vanaware/openwrt.wiki.git (push)    
 
+git remote -v     
+origin  git@github.com:vanaware/openwrt.git (fetch)    
+origin  git@github.com:vanaware/openwrt.git (push)    
+upstream  https://github.com/openwrt/openwrt.git (fetch)    
+upstream  https://github.com/openwrt/openwrt.git (push)    
