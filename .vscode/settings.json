@@ -1,4 +1,9 @@
 {
     "git.postCommitCommand": "push",
-    "github.username": "arvati"
+    "github.username": "arvati",
+    "terminal.integrated.cursorStyle": "underline",
+    "terminal.integrated.copyOnSelection": true,
+    "terminal.integrated.confirmOnExit": true,
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.fontSize": 12
 }

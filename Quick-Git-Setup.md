@@ -118,3 +118,13 @@ git worktree add <path to branch> <branch name>
 Or, if that branch isn't created yet and you want to branch off master:    
 git worktree add -b <new branch name> <path to branch> master    
 
+
+###Git from Http to SSH
+git remote -v     
+origin  https://github.com/vanaware/openwrt.wiki.git (fetch)    
+origin  https://github.com/vanaware/openwrt.wiki.git (push)    
+git remote set-url origin git@github.com:vanaware/openwrt.wiki.git    
+git remote -v    
+origin  git@github.com:vanaware/openwrt.wiki.git (fetch)    
+origin  git@github.com:vanaware/openwrt.wiki.git (push)    
+
