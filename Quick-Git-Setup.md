@@ -17,29 +17,29 @@ origin	https://github.com/vanaware/openwrt.git (push)
 upstream	https://github.com/lede-project/source.git (fetch)    
 upstream	https://github.com/lede-project/source.git (push)    
 
-git push -u origin master  
+git push -u origin master   
 
 
 ## Get changes from upstream
 git fetch upstream    
 git checkout master    
-git merge upstream/master  
-git push -u origin master    
+git merge upstream/master   
+git push -u origin master     
 
 git checkout lede-17.01    
 git merge upstream/lede-17.01   
 git push -u origin lede-17.01    
 
-git checkout openwrt-18.06
-git merge upstream/openwrt-18.06
-git push -u origin openwrt-18.06
+git checkout openwrt-18.06    
+git merge upstream/openwrt-18.06    
+git push -u origin openwrt-18.06    
 
 
 ## Create new branch
 ### copy from latest version of a branch
-git checkout lede-17.01  
-git checkout -b lede-17.01-tl-mr3420-v1-usbmount lede-17.01  
-git push -u origin lede-17.01-tl-mr3420-v1-usbmount   
+git checkout lede-17.01   
+git checkout -b lede-17.01-tl-mr3420-v1-usbmount lede-17.01    
+git push -u origin lede-17.01-tl-mr3420-v1-usbmount    
 
 ## Copy specific openwrt version
 | Version  | Commit hash                              |
@@ -52,20 +52,19 @@ git push -u origin lede-17.01-tl-mr3420-v1-usbmount
 
 ### copy from specific version of a branch = version 17.01.4
 git checkout -b lede-17.01.04-tl-mr3420-v1-usbmount 444add156f2a6d92fc15005c5ade2208a978966c    
-git push -u origin lede-17.01.04-tl-mr3420-v1-usbmount  
+git push -u origin lede-17.01.04-tl-mr3420-v1-usbmount   
 
 ### copy from specific version of a branch = version 18.06.0
-git checkout -b openwrt-18.06.0-iomega_ix2_200 03b693064b6ad85ce9c57ab0226b986b09c8eb05   
-git push -u origin openwrt-18.06.0-iomega_ix2_200
+git checkout -b openwrt-18.06.0-iomega_ix2_200 03b693064b6ad85ce9c57ab0226b986b09c8eb05      
+git push -u origin openwrt-18.06.0-iomega_ix2_200    
 
 ### copy from specific version of a branch = version 18.06.1
 git checkout -b openwrt-18.06.1-px4-300d 70255e3d624cd393612069aae0a859d1acbbeeae   
-git push -u origin openwrt-18.06.1-px4-300d
+git push -u origin openwrt-18.06.1-px4-300d    
 
 ## Set global user
 git config --global user.name "my name"   
 git config --global user.email "my@email.address"   
-
 
 
 ##Add modifications and push changes
@@ -87,26 +86,26 @@ git branch
   master    
 
 ##Renomear Branch     
-git branch -m lede-17.01.04-tl-mr3420-v1-rootfs  lede-17.01.04-u35wf
+git branch -m lede-17.01.04-tl-mr3420-v1-rootfs  lede-17.01.04-u35wf    
 
 
 ##Update Files from upstream on a forked repository    
 ###Existing branches    
-git fetch upstream
-git checkout master
-git merge upstream/master
-git push --all
-git checkout lede-17.01
-git merge upstream/lede-17.01
-git push --all
-git checkout openwrt-18.06
-git merge upstream/openwrt-18.06
-git push --all
+git fetch upstream    
+git checkout master    
+git merge upstream/master    
+git push --all    
+git checkout lede-17.01    
+git merge upstream/lede-17.01    
+git push --all    
+git checkout openwrt-18.06    
+git merge upstream/openwrt-18.06    
+git push --all    
 
 ###New Branches   
-git checkout openwrt-18.06
-git merge upstream/openwrt-18.06
-git push -u origin openwrt-18.06  
+git checkout openwrt-18.06    
+git merge upstream/openwrt-18.06    
+git push -u origin openwrt-18.06      
 
 ###Git workTree
 https://git-scm.com/docs/git-worktree    
